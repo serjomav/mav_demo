@@ -12,7 +12,7 @@ class TestSmokeLoginUser:
     Consists of one positive test and one negative test.
     """
     
-    def test_login_valid_user(self):
+    def test_login_valid_user(self, test_user):
         """
         Tests login with valid credentials.
         """
@@ -20,8 +20,8 @@ class TestSmokeLoginUser:
         my_account_in = MyAccountIn(self.driver)
 
         my_account_out.go_to_my_account()
-        my_account_out.input_login_username("serjomav") #leave as is it's fine
-        my_account_out.input_login_password("1234") #should be in env.var
+        my_account_out.input_login_username(test_user["username"])
+        my_account_out.input_login_password(test_user["password"]) 
         my_account_out.click_log_in_button()
 
         assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"

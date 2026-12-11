@@ -8,7 +8,6 @@ class TopBar(TopBarLocators):
         self.sl = SeleniumExtended(self.driver)
 
     def go_to_home(self):
-        
         """
         Goes to home page.
         """
@@ -16,7 +15,6 @@ class TopBar(TopBarLocators):
         self.sl.wait_and_click(self.HOME_BUTTON)
 
     def go_to_middle_cart(self):
-        
         """
         Goes to cart page (Top middle button).
         """
@@ -24,7 +22,6 @@ class TopBar(TopBarLocators):
         self.sl.wait_and_click(self.MIDDLE_CART_BUTTON)
 
     def go_to_checkout(self):
-        
         """
         Goes to checkout page.
         """
@@ -32,7 +29,6 @@ class TopBar(TopBarLocators):
         self.sl.wait_and_click(self.CHECKOUT_BUTTON)
 
     def go_to_my_account(self):
-       
         """
         Goes to my account page.
         """
@@ -40,23 +36,20 @@ class TopBar(TopBarLocators):
         self.sl.wait_and_click(self.MY_ACCOUNT_BUTTON)
 
     def input_into_search_field(self, text):
-        
         """
         Inputs text in the search field.
         """
 
         self.sl.wait_and_input_text(self.SEARCH_FIELD, text)
 
-    def check_cart_has_exact_items(self, text):
-       
+    def get_cart_items_amount(self, text):
         """
-        Checks that the cart in the top right has certain amount of items.
+        Returns text from the top right cart. * item(s)
         """
 
-        self.sl.wait_for_element_to_have_text(self.RIGHT_CART_ITEMS, text)
+        return self.sl.wait_for_element_to_have_exact_text(self.RIGHT_CART_ITEMS, text)
 
     def go_to_right_cart(self):
-       
         """
         Goes to cart page (Top right button).
         """

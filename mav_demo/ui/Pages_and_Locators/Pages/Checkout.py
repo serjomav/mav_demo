@@ -47,7 +47,7 @@ class Checkout(CheckoutLocators):
 
     def input_country(self, text):
         """
-        Inputs a country city in the county field.
+        Inputs a specific country in the county field.
         """
 
         self.sl.wait_and_input_text(self.COUNTRY_INPUT, text)
@@ -73,6 +73,22 @@ class Checkout(CheckoutLocators):
 
         self.sl.wait_and_input_text(self.ADD_NOTE_INPUT, text)
 
+    def fill_checkout_form(self, email, name, lastname, address, city, country, postcode, note=None):
+        """
+        Fills the checkout form using the methods above.
+        """
+
+        self.input_email(email)
+        self.input_name(name)
+        self.input_lastname(lastname)
+        self.input_address(address)
+        self.input_city(city)
+        self.input_country(country)
+        self.input_postcode(postcode)
+        if note:
+            self.check_add_note()
+            self.input_note(note)
+
     def place_order(self):
         """
         Places the order.
@@ -80,12 +96,12 @@ class Checkout(CheckoutLocators):
         
         self.sl.wait_and_click(self.PLACE_ORDER_BUTTON)
 
-    def check_if_order_is_recieved(self, text):
+    def order_received_in_message(self, text):
         """
         Checks if the 'Order received' message is shown.
         """
 
-        self.sl.wait_for_element_to_have_text(self.ORDER_RECEIVED, text)
+        self.sl.wait_for_element_to_contain_text(self.ORDER_RECEIVED, text)
 
     def get_order_id(self):
         """

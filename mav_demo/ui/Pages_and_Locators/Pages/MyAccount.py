@@ -2,7 +2,6 @@ from mav_demo.ui.Pages_and_Locators.Locators.MyAccountLocators import MyAccountL
 from mav_demo.ui.Pages_and_Locators.Locators.MyAccountLocators import MyAccountLocatorsIn
 from mav_demo.ui.SeleniumExtended import SeleniumExtended
 from mav_demo.helpers.config_helpers import get_base_url
-from selenium.common.exceptions import TimeoutException
 
 class MyAccountOut(MyAccountLocatorsOut):
 
@@ -63,29 +62,25 @@ class MyAccountOut(MyAccountLocatorsOut):
 
         self.sl.wait_and_click(self.REGISTER_BUTTON)
 
-    def check_error_message(self):
+    def check_error_message_appeared(self):
         """
-        Returns True if error message visible. False if not visible.
+        Returns True if error message visible, False otherwise.
         """
-        try:
-            self.sl.wait_for_element_to_be_visible(self.ERROR_MESSAGE)
-            return True
-        except TimeoutException:
-            return False
+        return self.sl.is_element_visible(self.ERROR_MESSAGE)
 
     def get_error_message_text(self):
         """
-        Checks the text of the error message.
+        Returns the text of the error message.
         """
 
         return self.sl.wait_and_get_text(self.ERROR_MESSAGE)
 
     def check_error_message_text(self, text):
         """
-        Checks the error message text to be as expected.
+        Checks the error message text to contain given text.
         """
 
-        self.sl.wait_for_element_to_have_text(self.ERROR_MESSAGE, text)
+        self.sl.wait_for_element_to_contain_text(self.ERROR_MESSAGE, text)
 
 
 class MyAccountIn(MyAccountLocatorsIn):
@@ -109,13 +104,9 @@ class MyAccountIn(MyAccountLocatorsIn):
         """
         Returns True if Log out button visible. False if not visible.
         """
-        try:
-            self.sl.wait_for_element_to_be_visible(self.LOGOUT_BUTTON)
-            return True
-        except TimeoutException:
-            return False
-        
 
+        return self.sl.is_element_visible(self.LOGOUT_BUTTON)
+        
     def log_out(self):
         """
         Logs out from account.
