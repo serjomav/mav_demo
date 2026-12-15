@@ -15,3 +15,4 @@ def driver(request):
     request.cls.driver = d
     yield d
     d.quit()
+

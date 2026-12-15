@@ -5,7 +5,7 @@ from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountIn
 
 @pytest.mark.usefixtures('driver')
 @pytest.mark.regression
-@pytest.mark.login
+@pytest.mark.ui
 class TestPositiveLoginUser:
 
     """
@@ -32,6 +32,7 @@ class TestPositiveLoginUser:
 
 @pytest.mark.usefixtures('driver')
 @pytest.mark.regression
+@pytest.mark.ui
 class TestNegativeLoginUser:
         
     """

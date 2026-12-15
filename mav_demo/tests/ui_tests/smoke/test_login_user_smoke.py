@@ -5,6 +5,7 @@ from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountOut, MyAccou
 @pytest.mark.usefixtures('driver')
 @pytest.mark.smoke
 @pytest.mark.login
+@pytest.mark.ui
 class TestSmokeLoginUser:
 
     """

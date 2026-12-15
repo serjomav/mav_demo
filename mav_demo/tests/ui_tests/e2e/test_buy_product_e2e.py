@@ -10,13 +10,17 @@ from mav_demo.ui.Pages_and_Locators.Pages.Checkout import Checkout
 
 @pytest.mark.usefixtures('driver')
 @pytest.mark.e2e
+@pytest.mark.ui
 class TestE2EUnregisteredUser:
     
     """
     E2E tests for an unregistered user.
+    Adds three items to the cart (later need to add logic to create items via API),
+    applies a coupon, fills the checkout form and makes order.
+    After checking the order is in the DB deletes it via API.
     """
 
-    def test_buy_product(self, data, config):
+    def test_buy_product(self, data, config, cleanup_order):
         top_bar = TopBar(self.driver)
         home = HomePage(self.driver)
         cart = Cart(self.driver)
@@ -64,6 +68,7 @@ class TestE2EUnregisteredUser:
         checkout.place_order()
 
         #get the order id from the checkout page and check if that id is in the DB
-        order_id = checkout.get_order_id()
+        order_id = int(checkout.get_order_id())
+        cleanup_order.append(order_id)
         db_order = get_order_from_db(order_id)
         assert db_order, f"Order by the id {order_id} was not found in the DB!"

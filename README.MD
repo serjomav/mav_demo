@@ -40,15 +40,3 @@ The UI framework is layered so that each level hides the details of the one belo
 Planned: `WooCommerceClient` (requests + basic auth) and API fixtures for data preparation
 (create product / coupon / order, cleanup via API).
 
----
-
-## Setup
-
-### 1. Clone and install dependencies
-
-```bash
-git clone <repo-url>
-cd mav-demo
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
