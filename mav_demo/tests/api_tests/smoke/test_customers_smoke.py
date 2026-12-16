@@ -19,12 +19,13 @@ class TestCustomersSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert isinstance(response.json(), list), f"The response body does not contain a list."
 
-    def test_get_one_customer_returns_200(self, api_client):
+    def test_get_one_customer_returns_200(self,spawn_customers, api_client):
         """
         Asserts that response is 200 OK and that
         The response body has the correct customer (by id).
         """
 
+        spawn_customers(1)
         customers = api_client.read_customer().json()
         assert len(customers) > 0, "No customers exist."
         customer_id = customers[0]["id"]

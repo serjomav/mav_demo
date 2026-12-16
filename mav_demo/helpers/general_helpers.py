@@ -77,3 +77,6 @@ class DataGenerators(BaseGenerators):
             return self.random_symbols(length)
         else:
             raise ValueError(f"Result type {result_type} not supported. Please use 'mashup', 'letters', 'numbers' or 'symbols'.")
+
+    def random_percent(self):
+        return f"{random.uniform(1, 100):.2f}"

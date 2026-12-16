@@ -8,7 +8,7 @@ from mav_demo.helpers.driver_helper import create_driver
 
 load_dotenv()
 
-@pytest.fixture()
+@pytest.fixture
 def driver(request):
     browser = os.environ.get("BROWSER", "chrome")
     d = create_driver(browser)
