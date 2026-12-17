@@ -80,3 +80,6 @@ class DataGenerators(BaseGenerators):
 
     def random_percent(self):
         return f"{random.uniform(1, 100):.2f}"
+
+    def random_price(self):
+        return f"{random.uniform(500, 5000):.2f}"

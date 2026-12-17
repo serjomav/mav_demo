@@ -106,7 +106,7 @@ class TestCouponsRegression:
         pytest.param({}, id="empty_payload"),
         pytest.param({"code" :  ""}, id="invalid_required_key_value"),
         pytest.param({"code" : "test_nonex", "nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", 
-                     marks=pytest.mark.skip(reason="WooCommerce allows this.")),
+                     marks=pytest.mark.skip(reason="Woocommerce allows this.")),
         pytest.param({"amount" : "67.69"}, id="missing_required_key"),
         pytest.param({"code" : "over100", "amount" : "200.00", "discount_type": "percent"}, id="amount_over_100"),
         pytest.param({"code" : "under0", "amount" : "-0.01"}, id="amount_under_0"),
@@ -142,7 +142,8 @@ class TestCouponsRegression:
     @pytest.mark.parametrize("coupon_id, payload", [
         pytest.param(999999, {}, id="large_id"),
         pytest.param(0, {}, id="zero_id"),
-        pytest.param(-1, {}, id="negative_id", marks=pytest.mark.skip(reason="WooCommerce returns 404, waiting for change to unskip"))
+        pytest.param(-1, {}, id="negative_id", 
+                     marks=pytest.mark.skip(reason="Woocommerce returns 404, waiting for change to unskip"))
 ])
     def test_update_nonexistent_coupon(self, coupon_id, payload, api_client):
         """
@@ -155,8 +156,10 @@ class TestCouponsRegression:
             f"Response status code is {response.status_code}! Coupon id: {coupon_id}"
 
     @pytest.mark.parametrize("payload", [
-        pytest.param({"code" :  ""}, id="invalid_required_key_value", marks=pytest.mark.skip(reason="WooCommerce allows this.")),
-        pytest.param({"nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", marks=pytest.mark.skip(reason="WooCommerce allows this.")),
+        pytest.param({"code" :  ""}, id="invalid_required_key_value", 
+                     marks=pytest.mark.skip(reason="Woocommerce allows this.")),
+        pytest.param({"nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", 
+                     marks=pytest.mark.skip(reason="Woocommerce allows this.")),
         pytest.param({"amount" : "200.00"}, id="amount_over_100"),
         pytest.param({"amount" : "-0.01"}, id="amount_under_0"),
         pytest.param({"discount_type" : "invalid"}, id="invalid_discount_type")

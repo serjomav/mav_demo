@@ -106,11 +106,11 @@ class TestCustomersRegression:
         pytest.param({"password" : "VaLiD!pAsS!123"}, id="only_password"),
         pytest.param({"email" : "invalidemail", "password" : "VaLiD!pAsS!123"}, id="invalid_email"),
         pytest.param({"email" : "validtestemail@mav.mav", "password" : "V"}, id="invalid_pass", 
-                     marks=pytest.mark.skip(reason="WooCommers allows password to be 1 symbol.")),
+                     marks=pytest.mark.skip(reason="Woocommerce allows password to be 1 symbol.")),
         pytest.param({"email" : "validtestemail@mav.mav", "password" : "VaLiD!pAsS!123", "nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", 
-                     marks=pytest.mark.skip(reason="Woocommers allows this.")),
+                     marks=pytest.mark.skip(reason="Woocommerce allows this.")),
         pytest.param({"email" : "validtestemail@mav.mav", "password" : "VaLiD!pAsS!123", "first_name": "1234"}, id="invalid_first_name", 
-                     marks=pytest.mark.skip(reason="Woocommers allows numbers in first name / last name.")),
+                     marks=pytest.mark.skip(reason="Woocommerce allows numbers in first name / last name.")),
     ])
     def test_create_customer_with_invalid_payload(self, api_client, payload, cleanup_customers):
         """
@@ -172,8 +172,8 @@ class TestCustomersRegression:
 
     @pytest.mark.parametrize("payload", [
         pytest.param({"email" :  ""}, id="invalid_email"),
-        pytest.param({"password" :  ""}, id="invalid_password", marks=pytest.mark.skip(reason="WooCommerce allows this.")),
-        pytest.param({"nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", marks=pytest.mark.skip(reason="WooCommerce allows this."))
+        pytest.param({"password" :  ""}, id="invalid_password", marks=pytest.mark.skip(reason="Woocommerce allows this.")),
+        pytest.param({"nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", marks=pytest.mark.skip(reason="Woocommerce allows this."))
     ])
     def test_update_customer_with_invalid_value(self, payload, spawn_customers, api_client):
         """
