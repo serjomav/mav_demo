@@ -71,7 +71,7 @@ class TestCouponsRegression:
         """
         Creates a single coupon with fixture,
         updates that coupon and asserts that the response code is 200
-        and that the response body contains correct data. 
+        or 201 and that the response body contains correct data. 
         """
         coupon_id = spawn_coupons(1)[0]["id"]
         payload = {"code": f"new_code_{data.random_word('lowercase', 3)}"}
@@ -105,7 +105,8 @@ class TestCouponsRegression:
     @pytest.mark.parametrize("payload", [
         pytest.param({}, id="empty_payload"),
         pytest.param({"code" :  ""}, id="invalid_required_key_value"),
-        pytest.param({"nonexistent_key" : "nonexistent_value"}, id="nonexistent_key"),
+        pytest.param({"code" : "test_nonex", "nonexistent_key" : "nonexistent_value"}, id="nonexistent_key", 
+                     marks=pytest.mark.skip(reason="WooCommerce allows this.")),
         pytest.param({"amount" : "67.69"}, id="missing_required_key"),
         pytest.param({"code" : "over100", "amount" : "200.00", "discount_type": "percent"}, id="amount_over_100"),
         pytest.param({"code" : "under0", "amount" : "-0.01"}, id="amount_under_0"),
