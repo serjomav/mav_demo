@@ -15,3 +15,11 @@ class HomePageLocators:
     BEANIE_ADD_TO_CART = (By.CSS_SELECTOR, 'li.product > a.button[data-product_id="18"]')
     BELT_ADD_TO_CART = (By.CSS_SELECTOR, 'li.product > a.button[data-product_id="19"]')
     CAP_ADD_TO_CART = (By.CSS_SELECTOR, 'li.product > a.button[data-product_id="20"]')
+
+    @staticmethod
+    def product_by_name(name):
+        return (By.XPATH, f'//li[contains(@class,"product")][.//h2[.//h2[text() = "{name}"]]')
+
+    @staticmethod
+    def add_to_cart_by_name(name):
+        return (By.XPATH, f'//li[contains(@class,"product")][.//h2[text() = "{name}"]]//a[contains(@class,"add_to_cart_button")]')

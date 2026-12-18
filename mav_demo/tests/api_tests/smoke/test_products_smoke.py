@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 @pytest.mark.smoke
 @pytest.mark.api
@@ -8,7 +9,7 @@ class TestProductsSmoke:
     """
     Smoke tests for the 'products' endpoint.
     """
-
+    allure.title("GET all products")
     def test_get_product_returns_200_and_list(self, api_client):
         """
         Asserts that response is 200 OK and that
@@ -19,6 +20,7 @@ class TestProductsSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert isinstance(response.json(), list), f"The response body does not contain a list."
 
+    allure.title("GET single product")
     def test_get_one_product_returns_200(self, spawn_products, api_client):
         """
         Asserts that response is 200 OK and that
@@ -33,6 +35,7 @@ class TestProductsSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert response.json()["id"] == product_id, f"The id of the product is {response.json()['id']}."
 
+    allure.title("POST and DELETE a product")
     def test_create_and_delete_product(self, api_client, data, cleanup_products):
         """
         Assert that created product response code is 200 OK

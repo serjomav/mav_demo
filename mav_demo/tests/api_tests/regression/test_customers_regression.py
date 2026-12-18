@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 @pytest.mark.regression
 @pytest.mark.api
@@ -16,6 +17,7 @@ class TestCustomersRegression:
 # --------------------------------------------------
 # --------------------------------------------------
 
+    allure.title("POST a customer with valid JSON body")
     def test_create_valid_customer(self, data, api_client, cleanup_customers):
         """
         Creates the customer, asserts that the response code is 200 or 201
@@ -42,6 +44,7 @@ class TestCustomersRegression:
         assert read_customer.status_code == 200, \
             f"Response status code is {read_customer.status_code}!"
 
+    allure.title("GET a single valid customer")
     def test_read_valid_customer(self, spawn_customers, api_client):
         """
         Creates a single customer with fixture,
@@ -55,6 +58,7 @@ class TestCustomersRegression:
         assert response_json["id"] == customer_id, \
             f"Response body 'id' is not as expected! Got: {response_json['id']}"
 
+    allure.title("GET all valid customers")
     def test_read_valid_customers(self, api_client):
         """
         Asserts that the response code is 200
@@ -64,7 +68,8 @@ class TestCustomersRegression:
         assert response.status_code == 200, \
             f"Response status code is {response.status_code}!"
         assert isinstance(response.json(), list)
-    
+ 
+    allure.title("PUT a valid customer with valid JSON body")   
     def test_update_valid_customer(self, spawn_customers, data, api_client):
         """
         Creates a single customer with fixture,
@@ -80,6 +85,7 @@ class TestCustomersRegression:
         assert response_json["email"] == payload["email"], \
             f"Response body 'email' is not as expected! Got: {response_json['email']}"
 
+    allure.title("DELETE a valid customer")
     def test_delete_valid_customer(self, spawn_customers, api_client):
         """
         Creates a single customer with fixture,
@@ -100,6 +106,7 @@ class TestCustomersRegression:
 # --------------------------------------------------
 # --------------------------------------------------
 
+    allure.title("POST a customer with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({}, id="empty_payload"),
         pytest.param({"email" : "validtestemail@mav.mav"}, id="only_email"),
@@ -124,6 +131,7 @@ class TestCustomersRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
+    allure.title("POST a customer with an email that is already taken")
     def test_create_customer_with_taken_email(self, api_client, spawn_customers, cleanup_customers):
         """
         Creates a single customer with fixture
@@ -139,7 +147,8 @@ class TestCustomersRegression:
             cleanup_customers.append(response.json()["id"])
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}!"
-        
+
+    allure.title("GET an invalid customer")     
     @pytest.mark.parametrize("customer_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),
@@ -155,6 +164,7 @@ class TestCustomersRegression:
         assert response.status_code == 404, \
             f"Response status code is {response.status_code}! customer id: {customer_id}."
 
+    allure.title("PUT an invalid customer")
     @pytest.mark.parametrize("customer_id, payload", [
         pytest.param(999999, {}, id="large_id"),
         pytest.param(0, {}, id="zero_id"),
@@ -170,6 +180,7 @@ class TestCustomersRegression:
         assert response.status_code == 404, \
             f"Response status code is {response.status_code}! customer id: {customer_id}"
 
+    allure.title("PUT a valid customer with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({"email" :  ""}, id="invalid_email"),
         pytest.param({"password" :  ""}, id="invalid_password", marks=pytest.mark.skip(reason="Woocommerce allows this.")),
@@ -186,6 +197,8 @@ class TestCustomersRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
+
+    allure.title("PUT a valid customer with an email that is already taken")
     def test_update_customer_with_taken_email(self, spawn_customers, api_client):
         """
         Creates two customers with fixture
@@ -201,6 +214,7 @@ class TestCustomersRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}!"
 
+    allure.title("DELETE an invalid customer")
     @pytest.mark.parametrize("customer_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),

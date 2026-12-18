@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 @pytest.mark.regression
 @pytest.mark.api
@@ -16,6 +17,7 @@ class TestCouponsRegression:
 # --------------------------------------------------
 # --------------------------------------------------
 
+    allure.title("POST a coupon with valid JSON body")
     def test_create_valid_coupon(self, data, api_client, cleanup_coupons):
         """
         Creates the coupon, asserts that the response code is 200 or 201
@@ -44,6 +46,7 @@ class TestCouponsRegression:
         assert read_coupon.status_code == 200, \
             f"Response status code is {read_coupon.status_code}!"
 
+    allure.title("GET a single valid coupon")
     def test_read_valid_coupon(self, spawn_coupons, api_client):
         """
         Creates a single coupon with fixture,
@@ -57,6 +60,7 @@ class TestCouponsRegression:
         assert response_json["id"] == coupon_id, \
             f"Response body 'id' is not as expected! Got: {response_json['id']}"
 
+    allure.title("GET all valid coupons")
     def test_read_valid_coupons(self, api_client):
         """
         Asserts that the response code is 200
@@ -66,7 +70,8 @@ class TestCouponsRegression:
         assert response.status_code == 200, \
             f"Response status code is {response.status_code}!"
         assert isinstance(response.json(), list)
-    
+
+    allure.title("PUT a valid coupon with a valid JSON body")
     def test_update_valid_coupon(self, spawn_coupons, data, api_client):
         """
         Creates a single coupon with fixture,
@@ -82,6 +87,7 @@ class TestCouponsRegression:
         assert response_json["code"] == payload["code"], \
             f"Response body 'code' is not as expected! Got: {response_json['code']}"
 
+    allure.title("DELETE a valid coupon")
     def test_delete_valid_coupon(self, spawn_coupons, api_client):
         """
         Creates a single coupon with fixture,
@@ -101,7 +107,8 @@ class TestCouponsRegression:
 # ----------------- Negative tests -----------------
 # --------------------------------------------------
 # --------------------------------------------------
-
+    
+    allure.title("POST a coupon with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({}, id="empty_payload"),
         pytest.param({"code" :  ""}, id="invalid_required_key_value"),
@@ -124,6 +131,7 @@ class TestCouponsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
+    allure.title("GET an invalid coupon")
     @pytest.mark.parametrize("coupon_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),
@@ -139,6 +147,7 @@ class TestCouponsRegression:
         assert response.status_code == 404, \
             f"Response status code is {response.status_code}! Coupon id: {coupon_id}."
 
+    allure.title("PUT an invalid coupon")
     @pytest.mark.parametrize("coupon_id, payload", [
         pytest.param(999999, {}, id="large_id"),
         pytest.param(0, {}, id="zero_id"),
@@ -155,6 +164,7 @@ class TestCouponsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Coupon id: {coupon_id}"
 
+    allure.title("PUT a coupon with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({"code" :  ""}, id="invalid_required_key_value", 
                      marks=pytest.mark.skip(reason="Woocommerce allows this.")),
@@ -175,6 +185,7 @@ class TestCouponsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
+    allure.title("DELETE an invalid coupon")
     @pytest.mark.parametrize("coupon_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),

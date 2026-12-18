@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 @pytest.mark.smoke
 @pytest.mark.api
@@ -8,7 +9,8 @@ class TestCouponsSmoke:
     """
     Smoke tests for the 'coupons' endpoint.
     """
-
+    
+    allure.title("GET all coupons")
     def test_get_coupons_returns_200_and_list(self, api_client):
         """
         Asserts that response is 200 OK and that
@@ -19,6 +21,7 @@ class TestCouponsSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert isinstance(response.json(), list), f"The response body does not contain a list."
 
+    allure.title("GET single coupon")
     def test_get_one_coupon_returns_200(self, spawn_coupons, api_client):
         """
         Asserts that response is 200 OK and that
@@ -33,6 +36,7 @@ class TestCouponsSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert response.json()["id"] == coupon_id, f"The id of the coupon is {response.json()['id']}."
 
+    allure.title("POST and DELETE a coupon")
     def test_create_and_delete_coupon(self, api_client, data, cleanup_coupons):
         """
         Assert that created coupon response code is 200 OK,

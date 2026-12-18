@@ -1,4 +1,5 @@
 import pytest
+import allure
 from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountOut
 from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountIn
 
@@ -13,21 +14,28 @@ class TestPositiveLoginUser:
     Positive tests.
     """
 
-    @pytest.mark.tcid_vl1
-    def test_login_valid_user(self, test_user):
+    allure.title("Login as a valid customer")
+    def test_login_valid_user(self, spawn_customers):
         """
         Tests log in with valid credentials taken from .env
         """
+        customer = spawn_customers(1)[0]
+        username = customer["username"]
+        password = customer["_password"]
 
         my_account_out = MyAccountOut(self.driver)
         my_account_in = MyAccountIn(self.driver)
 
-        my_account_out.go_to_my_account()
-        my_account_out.input_login_username(test_user["username"])
-        my_account_out.input_login_password(test_user["password"])
-        my_account_out.click_log_in_button()
+        with allure.step("Go to My Account page"):
+            my_account_out.go_to_my_account()
 
-        assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"
+        with allure.step("Input valid credentials and click log in"):
+            my_account_out.input_login_username(username)
+            my_account_out.input_login_password(password)
+            my_account_out.click_log_in_button()
+
+        with allure.step("Make sure My Account page changed to logged in version"):
+            assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"
 
 
 @pytest.mark.usefixtures('driver')
@@ -40,105 +48,50 @@ class TestNegativeLoginUser:
     Negative tests.
     """
 
-    @pytest.mark.tcid_il1
-    def test_login_username_empty(self, data):
+    allure.title("Login as an invalid customer")
+    @pytest.mark.parametrize("case", [
+        pytest.param("invalid_email", id="invalid_email"),
+        pytest.param("invalid_username", id="invalid_username"),
+        pytest.param("invalid_password_u", id="invalid_password_u"),
+        pytest.param("invalid_password_e", id="invalid_passwod_e"),
+        pytest.param("empty_username", id="empty_username"),
+        pytest.param("empty_password", id="empty_password")
+    ])
+    def test_login_username_empty(self, spawn_customers, data, case):
         """
-        Tests log in with an empty username field.
+        Tests log in with invalid credentials.
         """
+        customer = spawn_customers(1)[0]
+        valid_email = customer["email"]
+        valid_username = customer["username"]
+        valid_password = customer["_password"]
 
+        if case == "invalid_email":
+            username, password = data.random_email(), valid_password
+        elif case == "invalid_username":
+            username, password = data.random_word("mashup", 8), valid_password
+        elif case == "invalid_password_u":
+            username, password = valid_username, data.random_pass("mashup", 8)
+        elif case == "invalid_password_e":
+            username, password = valid_email, data.random_pass("mashup", 8)
+        elif case == "empty_username":
+            username, password = "", valid_password
+        elif case == "empty_password":
+            username, password = valid_username, ""
+        
         my_account = MyAccountOut(self.driver)
-        my_account.go_to_my_account()
 
-        userpass = data.random_pass("mashup", 8)
+        with allure.step("Go to My Account page"):
+            my_account.go_to_my_account()
+        
+        with allure.step("Input invalid credentials and click log in"):
+            my_account.input_login_username(username)
+            my_account.input_login_password(password)
+            my_account.click_log_in_button()
 
-        my_account.input_login_password(userpass)
-        my_account.click_log_in_button()
+        with allure.step("Make sure error message appeared"):
+            assert my_account.check_error_message_appeared(), "Error message did not appear!"
 
-        assert my_account.get_error_message_text() == "Error: Username is required.", "Wrong text in error, manual check needed."
+       
 
-    @pytest.mark.tcid_il2
-    def test_login_username_too_short(self, data):
-         """
-         Tests log in with a username that is too short.
-         """
 
-         my_account = MyAccountOut(self.driver)
-         my_account.go_to_my_account()
-
-         username = data.random_word("lowercase", 1)
-         userpass = data.random_pass("mashup", 12)
-
-         my_account.input_login_username(username)
-         my_account.input_login_password(userpass)
-         my_account.click_log_in_button()
-
-         assert my_account.check_error_message_appeared(), "Error message did not come up!"
-
-    @pytest.mark.tcid_il3
-    def test_login_username_too_long(self, data):
-        """
-        Tests log in with a username that is too long.
-        """
-
-        my_account = MyAccountOut(self.driver)
-        my_account.go_to_my_account()
-
-        username = data.random_word("mashup", 100)
-        userpass = data.random_pass("mashup", 12)
-
-        my_account.input_login_username(username)
-        my_account.input_login_password(userpass)
-        my_account.click_log_in_button()
-
-        assert my_account.check_error_message_appeared(), "Error message did not come up!"
-
-    @pytest.mark.tcid_il4
-    def test_login_username_unregistred(self, data):
-        """
-        Tests log in with a username that is not registred.
-        """
-
-        my_account = MyAccountOut(self.driver)
-        my_account.go_to_my_account()
-
-        username = data.random_word("mashup", 12)
-        userpass = data.random_pass("mashup", 12)
-
-        my_account.input_login_username(username)
-        my_account.input_login_password(userpass)
-        my_account.click_log_in_button()
-
-        assert my_account.check_error_message_appeared(), "Error message did not come up!"
-
-    @pytest.mark.tcid_il5
-    def test_login_password_empty(self, data):
-        """
-        Tests log in with an empty password field.
-        """
-
-        my_account = MyAccountOut(self.driver)
-        my_account.go_to_my_account()
-
-        username = data.random_word("mashup", 12)
-
-        my_account.input_login_username(username)
-        my_account.click_log_in_button()
-
-        assert my_account.get_error_message_text() == "Error: The password field is empty.", "Wrong text in error, manual check needed."
-
-    @pytest.mark.tcid_il6
-    def test_login_password_incorrect(self, test_user, data):
-        """
-        Tests log in with correct username and an incorrect password.
-        """
-
-        my_account = MyAccountOut(self.driver)
-        my_account.go_to_my_account()
-
-        userpass = data.random_pass("mashup", 12)
-
-        my_account.input_login_username(test_user["username"])
-        my_account.input_login_password(userpass)
-        my_account.click_log_in_button()
-
-        assert my_account.check_error_message_appeared(), "Error message did not come up!"

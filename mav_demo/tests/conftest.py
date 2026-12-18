@@ -11,7 +11,9 @@ from mav_demo.configs.general_configs import GeneralConfig
 load_dotenv()
 
 # ------------------------------------------------
+# ------------------------------------------------
 # ----------------- Data section -----------------
+# ------------------------------------------------
 # ------------------------------------------------
 
 @pytest.fixture
@@ -40,7 +42,9 @@ def test_user():
     return {"username": username, "password": password}
 
 # -----------------------------------------------
+# -----------------------------------------------
 # ----------------- API section -----------------
+# -----------------------------------------------
 # -----------------------------------------------
 
 @pytest.fixture
@@ -51,16 +55,16 @@ def api_client():
     return WooCommerceClient()
 
 # -------------------------------------------
+# -------------------------------------------
 # ----------------- Coupons -----------------
+# -------------------------------------------
 # -------------------------------------------
 
 @pytest.fixture
 def spawn_coupons(data, api_client, cleanup_coupons):
     """
     Factory fixture for creating coupons via API.
-    Usage: coupons = spawn_coupons(3)
     """
-
     def _spawn(amount: int = 1):
         coupons = []
         for _ in range(amount):
@@ -90,27 +94,29 @@ def cleanup_coupons(api_client):
             print(f"Failed to delete coupon with id '{c_id}'. Code: {response.status_code}, Text: {response.text}.")
 
 # ---------------------------------------------
+# ---------------------------------------------
 # ----------------- Customers -----------------
+# ---------------------------------------------
 # ---------------------------------------------
 
 @pytest.fixture
 def spawn_customers(data, api_client, cleanup_customers):
     """
     Factory fixture for creating customers via API.
-    Usage: customers = spawn_customers(3)
     """
-
     def _spawn(amount: int = 1):
         customers = []
         for _ in range(amount):
+            password = data.random_pass("mashup", 6)
             payload = {"email" : data.random_email(),
                        "first_name" : data.random_word("capitalize", 5),
                        "last_name" : data.random_word("capitalize", 8),
-                       "password" : data.random_pass("mashup", 6)
+                       "password" : password
                        }
             response = api_client.create_customer(payload)
             assert response.status_code in (200, 201), f"Customer creation failed! Response status code: {response.status_code}."
             customer = response.json()
+            customer["_password"] = password
             customers.append(customer)
             cleanup_customers.append(customer["id"])
         return customers
@@ -130,16 +136,16 @@ def cleanup_customers(api_client):
             print(f"Failed to delete customer with id '{c_id}'. Code: {response.status_code}, Text: {response.text}.")
 
 # ------------------------------------------
+# ------------------------------------------
 # ----------------- Orders -----------------
+# ------------------------------------------
 # ------------------------------------------
 
 @pytest.fixture
 def spawn_orders(spawn_products, data, api_client, cleanup_orders):
     """
     Factory fixture for creating orders via API.
-    Usage: orders = spawn_orders(3)
     """
-
     def _spawn(amount: int = 1):
         orders = []
         for _ in range(amount):
@@ -165,7 +171,6 @@ def cleanup_orders(api_client):
     """
     Fixture for deleting an order via API after tests.
     """
-
     order_ids = []
     yield order_ids
     for o_id in order_ids:
@@ -174,23 +179,23 @@ def cleanup_orders(api_client):
             print(f"Failed to delete order with id '{o_id}'. Code: {response.status_code}, Text: {response.text}.")
 
 # --------------------------------------------
+# --------------------------------------------
 # ----------------- Products -----------------
+# --------------------------------------------
 # --------------------------------------------
 
 @pytest.fixture
 def spawn_products(data, api_client, cleanup_products):
     """
     Factory fixture for creating products via API.
-    Usage: products = spawn_products(3)
     """
-
     def _spawn(amount: int = 1):
         products = []
         for _ in range(amount):
-            payload = {"name": data.random_word("capitalize"), 
-                    "type": "simple", 
-                    "regular_price": "3500.00"
-                    }
+            payload = {"name": f"test_{data.random_word('capitalize', 4)}", 
+                       "type": "simple", 
+                       "regular_price": data.random_price()
+                       }
             response = api_client.create_product(payload)
             assert response.status_code in (200, 201), f"Product creation failed! Response status code: {response.status_code}."
             product = response.json()
@@ -204,7 +209,6 @@ def cleanup_products(api_client):
     """
     Fixture for deleting a product via API after tests.
     """
-
     product_ids = []
     yield product_ids
     for p_id in product_ids:
