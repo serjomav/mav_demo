@@ -6,7 +6,6 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 > **Purpose:** a portfolio project demonstrating QA Automation skills:
 > framework design, layered architecture, UI and API test automation, test data management, database and API verification, and clean, readable code.
 
----
 
 ## Tech stack
 
@@ -20,7 +19,6 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 | Config / secrets     | `python-dotenv` (`.env`)              |
 | Browsers             | Chrome, Firefox (incl. headless)      |
 
----
 
 ## Project structure
 ```
@@ -57,7 +55,6 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 ├── .gitignore
 └── README.md
 ```
----
 
 ## How the framework is layered
 
@@ -90,7 +87,6 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
   WooCommerce HPOS table `wp_wc_orders`).
 - `driver_helper` - `create_driver(browser)`: chrome / firefox / headless variants.
 
----
 
 ## Test data & fixtures
 
@@ -109,7 +105,6 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 depend on hardcoded IDs or manually seeded data. E2E uses name-based dynamic
 locators (`add_product_to_cart_by_name`) instead of product IDs.
 
----
 
 ## What this project tests
 
