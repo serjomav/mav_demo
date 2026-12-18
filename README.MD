@@ -6,6 +6,17 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 > **Purpose:** a portfolio project demonstrating QA Automation skills:
 > framework design, layered architecture, UI and API test automation, test data management, database and API verification, and clean, readable code.
 
+## What this project tests
+
+This framework is built to test a **demo e-commerce website** (an online store imitation)
+running on **WooCommerce** (WordPress + MySQL + nginx).
+
+The site is deployed **locally on a virtual machine** using **Docker Compose**
+(WordPress, MySQL, nginx containers). The framework talks to it at `http://mavstore`
+(see `config_helpers.get_base_url()`), which resolves to the VM via port forwarding.
+
+The store exposes both a **web UI** (catalog, cart, checkout, my account) and a
+**WooCommerce REST API** (`/wp-json/wc/v3/...`) — the framework tests both layers.
 
 ## Tech stack
 
@@ -104,16 +115,3 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 **Integration:** UI tests create their data via API (`spawn_*`), so they do not
 depend on hardcoded IDs or manually seeded data. E2E uses name-based dynamic
 locators (`add_product_to_cart_by_name`) instead of product IDs.
-
-
-## What this project tests
-
-This framework is built to test a **demo e-commerce website** (an online store imitation)
-running on **WooCommerce** (WordPress + MySQL + nginx).
-
-The site is deployed **locally on a virtual machine** using **Docker Compose**
-(WordPress, MySQL, nginx containers). The framework talks to it at `http://mavstore`
-(see `config_helpers.get_base_url()`), which resolves to the VM via port forwarding.
-
-The store exposes both a **web UI** (catalog, cart, checkout, my account) and a
-**WooCommerce REST API** (`/wp-json/wc/v3/...`) — the framework tests both layers.
