@@ -25,7 +25,7 @@ The store exposes both a **web UI** (catalog, cart, checkout, my account) and a
 | Test runner          | `pytest`                              |
 | UI automation        | `selenium` (Page Object Model)        |
 | API testing          | `requests` + `requests-oauthlib` (OAuth 1.0a) |
-| Reporting            | `allure-pytest`, `pytest-html`        |
+| Reporting            | `allure-pytest`        |
 | DB verification      | `PyMySQL` (MySQL, WooCommerce HPOS)   |
 | Config / secrets     | `python-dotenv` (`.env`)              |
 | Browsers             | Chrome, Firefox (incl. headless)      |
