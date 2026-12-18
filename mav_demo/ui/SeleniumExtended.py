@@ -15,7 +15,6 @@ class SeleniumExtended():
         Returns a WebDriverWait instance after the timeout (given or default)
         To be used by every method to perform explicit waits and avoid flakiness.
         """
-
         timeout = timeout if timeout else self.default_timeout
         return WebDriverWait(self.driver, timeout)
 
@@ -23,7 +22,6 @@ class SeleniumExtended():
         """
         Clears and inputs given text in to a field (only if it is clickable).
         """
-
         element = self._wait(timeout).until(
             EC.element_to_be_clickable(locator),
             message=f"Could not input {text} in field with locator = {locator}. Element not interactable within timeout."
@@ -35,7 +33,6 @@ class SeleniumExtended():
         """
         Clicks element (only if it is clickable).
         """
-
         self._wait(timeout).until(
             EC.element_to_be_clickable(locator),
             message=f"Could not click element with locator {locator}. Element not interactable within timeout."
@@ -45,7 +42,6 @@ class SeleniumExtended():
         """
         Collects a list of elements on the page, then clicks the nth element, given by the index parameter.
         """
-
         elements = self._wait(timeout).until(
             EC.visibility_of_all_elements_located(locator),
             message=f"Elements {locator} never became visible within timeout."
@@ -61,7 +57,6 @@ class SeleniumExtended():
         """
         Returns elements' text (only if it is visible).
         """
-        
         element = self._wait(timeout).until(
             EC.visibility_of_element_located(locator),
             message=f"Could not get text from element with locator {locator}. Element not visible within timeout."
@@ -72,7 +67,6 @@ class SeleniumExtended():
         """
         Selects value from dropdown by its UI name (if the dropdown is clickable).
         """
-
         element = self._wait(timeout).until(
             EC.element_to_be_clickable(locator),
             message=f"Could not select from element with locator {locator}. Element not interactable within timeout."
@@ -83,7 +77,6 @@ class SeleniumExtended():
         """
         Returns element if element is clickable.
         """
-
         return self._wait(timeout).until(
             EC.element_to_be_clickable(locator),
             message=f"Element with locator {locator} never became interactable within timeout."
@@ -93,7 +86,6 @@ class SeleniumExtended():
         """
         Returns True if element contains given text partially.
         """
-
         return self._wait(timeout).until(
             EC.text_to_be_present_in_element(locator, text),
             message=f"Element with locator {locator} never got partial text '{text}' within timeout."
@@ -103,7 +95,6 @@ class SeleniumExtended():
         """
         Returns True if element has given text exactly.
         """
-
         def _exact(driver):
             """
             Custom condition for .until - finds element by the locator and strips whitespaces from the borders
@@ -123,7 +114,6 @@ class SeleniumExtended():
         """
         Returns element if element is visible.
         """
-
         return self._wait(timeout).until(
             EC.visibility_of_element_located(locator),
             message=f"Element with locator {locator} never became visible within timeout."
@@ -133,7 +123,6 @@ class SeleniumExtended():
         """
         Returns elements in a list if elements are visible
         """
-
         return self._wait(timeout).until(
             EC.visibility_of_all_elements_located(locator),
             message=f"Elements with locator {locator} never became visible within timeout"
@@ -143,7 +132,6 @@ class SeleniumExtended():
         """
         Returns True if element is not visible.
         """
-
         return self._wait(timeout).until(
             EC.invisibility_of_element_located(locator),
             message=f"Element with locator {locator} never stopped being visible within timeout."
@@ -153,7 +141,6 @@ class SeleniumExtended():
         """
         Returns True if URL contains given text.
         """
-        
         return self._wait(timeout).until(
             EC.url_contains(text),
             message=f"URL never contained '{text}' within timeout."
@@ -163,7 +150,6 @@ class SeleniumExtended():
         """
         Returns True if element is visible within timeout, False otherwise.
         """
-
         try:
             self._wait(timeout).until(
                 EC.visibility_of_element_located(locator),
@@ -177,7 +163,6 @@ class SeleniumExtended():
         """
         Returns True if element is clickable within timeout, False otherwise.
         """
-
         try:
             self._wait(timeout).until(
                 EC.element_to_be_clickable(locator),

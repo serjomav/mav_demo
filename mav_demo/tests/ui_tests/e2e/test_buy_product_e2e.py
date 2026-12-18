@@ -7,32 +7,26 @@ from mav_demo.ui.Pages_and_Locators.Pages.Cart import Cart
 from mav_demo.ui.Pages_and_Locators.Pages.Checkout import Checkout
 
 
-
-
 @pytest.mark.usefixtures('driver')
 @pytest.mark.e2e
 @pytest.mark.ui
 class TestE2EUnregisteredUser:
-    
     """
     E2E tests for an unregistered user.
     """
-
-    allure.title("Making an order E2E scenario.")
+    @allure.title("Making an order E2E scenario.")
     def test_buy_product(self, spawn_products, spawn_coupons, data, cleanup_orders):
         """
         Adds three items to the cart (later need to add logic to create items via API),
         applies a coupon, fills the checkout form and makes order.
         After checking the order is in the DB deletes it via API.
         """
-
         top_bar = TopBar(self.driver)
         home = HomePage(self.driver)
         cart = Cart(self.driver)
         checkout = Checkout(self.driver)
         products = spawn_products(3)
         coupon = spawn_coupons(1)[0]["code"]
-
 
         with allure.step("Go to home page"):
             home.go_to_home_page()

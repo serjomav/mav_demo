@@ -1,12 +1,12 @@
 """
 conftest.py for both UI and API tests.
 """
-import os
 import pytest
 from dotenv import load_dotenv
 from mav_demo.api.client import WooCommerceClient
 from mav_demo.helpers.general_helpers import DataGenerators
 from mav_demo.configs.general_configs import GeneralConfig
+
 
 load_dotenv()
 
@@ -29,17 +29,6 @@ def config():
     Fixture with general configuration.
     """
     return GeneralConfig()
-
-@pytest.fixture
-def test_user():
-    """
-    Fixture for getting valid user credentials.
-    """
-    username = os.environ.get("TEST_USER")
-    password = os.environ.get("TEST_PASS")
-    if not (username and password):
-        pytest.fail("TEST_USER and TEST_PASS must be set in .env!")
-    return {"username": username, "password": password}
 
 # -----------------------------------------------
 # -----------------------------------------------
@@ -103,6 +92,7 @@ def cleanup_coupons(api_client):
 def spawn_customers(data, api_client, cleanup_customers):
     """
     Factory fixture for creating customers via API.
+    Also adds to the customer dict the password in the _password field.
     """
     def _spawn(amount: int = 1):
         customers = []

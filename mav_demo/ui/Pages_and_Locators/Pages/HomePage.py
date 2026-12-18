@@ -2,6 +2,7 @@ from mav_demo.ui.Pages_and_Locators.Locators.HomePageLocators import HomePageLoc
 from mav_demo.ui.SeleniumExtended import SeleniumExtended
 from mav_demo.helpers.config_helpers import get_base_url
 
+
 class HomePage(HomePageLocators):
 
     def __init__(self, driver):

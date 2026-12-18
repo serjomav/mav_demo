@@ -8,13 +8,11 @@ from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountOut, MyAccou
 @pytest.mark.login
 @pytest.mark.ui
 class TestSmokeLoginUser:
-
     """
     Smoke tests for the login feature.
     Consists of one positive test and one negative test.
     """
-
-    allure.title("Login as a valid customer")
+    @allure.title("Login as a valid customer")
     def test_login_valid_user(self, spawn_customers):
         """
         Tests login with valid credentials.
@@ -34,10 +32,10 @@ class TestSmokeLoginUser:
             my_account_out.input_login_password(password) 
             my_account_out.click_log_in_button()
 
-        assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"
+        with allure.step("Make sure My Account page changed to logged in version"):
+            assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"
 
-
-    allure.title("Login as an invalid user")
+    @allure.title("Login as an invalid user")
     def test_login_invalid_user(self, data):
         """
         Tests login with invalid credentials.
@@ -55,6 +53,6 @@ class TestSmokeLoginUser:
             my_account_out.input_login_password(userpass)
             my_account_out.click_log_in_button()
 
-        with allure.step("Make sure My Account page changed to logged in version"):
+        with allure.step("Make sure error message appeared"):
             assert my_account_out.get_error_message_text() != "", "No error shown for invalid login."
         

@@ -18,7 +18,7 @@ class HomePageLocators:
 
     @staticmethod
     def product_by_name(name):
-        return (By.XPATH, f'//li[contains(@class,"product")][.//h2[.//h2[text() = "{name}"]]')
+        return (By.XPATH, f'//li[contains(@class,"product")][.//h2[text() = "{name}"]]')
 
     @staticmethod
     def add_to_cart_by_name(name):

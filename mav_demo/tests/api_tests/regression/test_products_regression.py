@@ -1,11 +1,11 @@
 import pytest
 import allure
 
+
 @pytest.mark.regression
 @pytest.mark.api
 @pytest.mark.products
-class TestproductsRegression:
-    
+class TestProductsRegression:
     """
     Regression tests for products endpoint.
     Positive and Negative test cases.
@@ -17,7 +17,7 @@ class TestproductsRegression:
 # --------------------------------------------------
 # --------------------------------------------------
 
-    allure.title("POST a product with valid JSON body")
+    @allure.title("POST a product with valid JSON body")
     def test_create_valid_product(self, data, api_client, cleanup_products):
         """
         Creates the product, asserts that the response code is 200 or 201
@@ -43,7 +43,7 @@ class TestproductsRegression:
         assert read_product.status_code == 200, \
             f"Response status code is {read_product.status_code}!"
 
-    allure.title("GET a single valid product")
+    @allure.title("GET a single valid product")
     def test_read_valid_product(self, spawn_products, api_client):
         """
         Creates a single product with fixture,
@@ -58,7 +58,7 @@ class TestproductsRegression:
             f"Response body 'id' is not as expected! Got: {response_json['id']}"
 
 
-    allure.title("GET all valid products")
+    @allure.title("GET all valid products")
     def test_read_valid_products(self, api_client):
         """
         Asserts that the response code is 200
@@ -69,7 +69,7 @@ class TestproductsRegression:
             f"Response status code is {response.status_code}!"
         assert isinstance(response.json(), list)
 
-    allure.title("PUT a valid product with valid JSON body")
+    @allure.title("PUT a valid product with valid JSON body")
     def test_update_valid_product(self, spawn_products, data, api_client):
         """
         Creates a single product with fixture,
@@ -88,7 +88,7 @@ class TestproductsRegression:
         assert response_json["regular_price"] == payload["regular_price"], \
             f"Response body 'regular_price' is not as expected! Got: {response_json['regular_price']}"
 
-    allure.title("DELETE a valid product")
+    @allure.title("DELETE a valid product")
     def test_delete_valid_product(self, spawn_products, api_client):
         """
         Creates a single product with fixture,
@@ -109,7 +109,7 @@ class TestproductsRegression:
 # --------------------------------------------------
 # --------------------------------------------------
 
-    allure.title("POST a product with invalid JSON body")
+    @allure.title("POST a product with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({}, id="empty_payload", 
                      marks=pytest.mark.skip(reason="Woocommerce allows this, it places base values in the required fields.")),
@@ -130,7 +130,7 @@ class TestproductsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
-    allure.title("POST a product with slug that is already taken")
+    @allure.title("POST a product with slug that is already taken")
     @pytest.mark.skip(reason="Woocommerce allows this, adds n+1 to every repeating slug, e.g. name, name-2, name-3...")
     def test_create_product_with_taken_slug(self, api_client, spawn_products, cleanup_products):
         """
@@ -148,7 +148,7 @@ class TestproductsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}!"
 
-    allure.title("GET an invalid product") 
+    @allure.title("GET an invalid product") 
     @pytest.mark.parametrize("product_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),
@@ -164,7 +164,7 @@ class TestproductsRegression:
         assert response.status_code == 404, \
             f"Response status code is {response.status_code}! product id: {product_id}."
 
-    allure.title("PUT an invalid product with valid JSON body")
+    @allure.title("PUT an invalid product with valid JSON body")
     @pytest.mark.parametrize("product_id, payload", [
         pytest.param(999999, {}, id="large_id"),
         pytest.param(0, {}, id="zero_id"),
@@ -181,7 +181,7 @@ class TestproductsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! product id: {product_id}"
 
-    allure.title("PUT a valid produc with invalid JSON body")
+    @allure.title("PUT a valid produc with invalid JSON body")
     @pytest.mark.parametrize("payload", [
         pytest.param({"type" :  "oogabooga"}, id="invalid_type"),
         pytest.param({"status" :  "oogabooga"}, id="invalid_status"),
@@ -198,7 +198,7 @@ class TestproductsRegression:
         assert response.status_code == 400, \
             f"Response status code is {response.status_code}! Payload: {payload}."
 
-    allure.title("DELETE an invalid product")
+    @allure.title("DELETE an invalid product")
     @pytest.mark.parametrize("product_id", [
         pytest.param(999999, id="large_id"),
         pytest.param(0, id="zero_id"),

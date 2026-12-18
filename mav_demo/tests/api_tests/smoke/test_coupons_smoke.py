@@ -1,33 +1,30 @@
 import pytest
 import allure
 
+
 @pytest.mark.smoke
 @pytest.mark.api
 @pytest.mark.coupons
 class TestCouponsSmoke:
-
     """
     Smoke tests for the 'coupons' endpoint.
     """
-    
-    allure.title("GET all coupons")
+    @allure.title("GET all coupons")
     def test_get_coupons_returns_200_and_list(self, api_client):
         """
         Asserts that response is 200 OK and that
         the response body was a list (multiple coupons).
         """
-
         response = api_client.read_coupon()
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert isinstance(response.json(), list), f"The response body does not contain a list."
 
-    allure.title("GET single coupon")
+    @allure.title("GET single coupon")
     def test_get_one_coupon_returns_200(self, spawn_coupons, api_client):
         """
         Asserts that response is 200 OK and that
         the response body has the correct coupon (by id).
         """
-        
         spawn_coupons(1)
         coupons = api_client.read_coupon().json()
         assert len(coupons) > 0, "No coupons exist."
@@ -36,14 +33,13 @@ class TestCouponsSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert response.json()["id"] == coupon_id, f"The id of the coupon is {response.json()['id']}."
 
-    allure.title("POST and DELETE a coupon")
+    @allure.title("POST and DELETE a coupon")
     def test_create_and_delete_coupon(self, api_client, data, cleanup_coupons):
         """
         Assert that created coupon response code is 200 OK,
         that the response body contains correct values
         and that, when deleted, status code is also 200 OK.
         """
-
         payload = {
             "code" : "test_" + data.random_word("lowercase", 5),
             "amount" : "100.00",

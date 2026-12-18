@@ -4,31 +4,25 @@ from selenium.webdriver.chrome.options import Options as ChOptions
 from selenium.webdriver.firefox.options import Options as FFOptions
 
 def build_chrome():
-
     """
     Returns Chrome driver with 1920x1080 resolution.
     """
-
     options = ChOptions()
     options.add_argument("--window-size=1920,1080")
     return webdriver.Chrome(options=options)
 
 def build_firefox():
-    
     """
     Returns Firefox driver with 1920x1080 resolution.
     """
-
     options = FFOptions()
     options.add_argument("--window-size=1920,1080")
     return webdriver.Firefox(options=options)
 
 def build_headless_chrome():
-   
     """
     Returns headless Chrome driver with 1920x1080 resolution.
     """
-
     options = ChOptions()
     options.add_argument("--disable-gpu")
     options.add_argument("--no-sandbox")
@@ -37,11 +31,9 @@ def build_headless_chrome():
     return webdriver.Chrome(options=options)
 
 def build_headless_firefox():
-    
     """
     Returns headless Firefox driver with 1920x1080 resolution.
     """
-
     options = FFOptions()
     options.add_argument("--headless")
     options.add_argument("--window-size=1920,1080")
@@ -55,11 +47,9 @@ BUILDERS = {
 }
 
 def create_driver(browser: str):
-    
     """
     Returns the driver based on the 'browser' variable.
     """
-    
     browser = browser.lower()
 
     if browser not in BUILDERS:

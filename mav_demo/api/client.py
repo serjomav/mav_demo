@@ -4,6 +4,11 @@ from requests_oauthlib import OAuth1
 from mav_demo.helpers.config_helpers import get_base_url
 
 class WooCommerceClient:
+    """
+    Inside this class are HTTP CRUD methods.
+    All are dependent on the _request method as a base.
+    Methods are devided by endpoints.
+    """
     def __init__(self):
         self.base_url = get_base_url() + "/wp-json/wc/v3"
         self.auth = OAuth1(
@@ -24,7 +29,11 @@ class WooCommerceClient:
         response = self.session.request(method, url, **kwargs)
         return response
 
-    #  --------- Coupons ---------
+# -------------------------------------------
+# -------------------------------------------
+# ----------------- Coupons -----------------
+# -------------------------------------------
+# -------------------------------------------
 
     def create_coupon(self, payload):
         return self._request("POST", "coupons", json=payload)
@@ -41,7 +50,11 @@ class WooCommerceClient:
     def delete_coupon(self, coupon_id, force=True):
         return self._request("DELETE", f"coupons/{coupon_id}", params={"force": force})
 
-    # --------- Customers ---------
+# ---------------------------------------------
+# ---------------------------------------------
+# ----------------- Customers -----------------
+# ---------------------------------------------
+# ---------------------------------------------
 
     def create_customer(self, payload):
         return self._request("POST", "customers", json=payload)
@@ -58,7 +71,11 @@ class WooCommerceClient:
     def delete_customer(self, customer_id, force=True):
         return self._request("DELETE", f"customers/{customer_id}", params={"force": force})
 
-    # --------- Orders ---------
+# ------------------------------------------
+# ------------------------------------------
+# ----------------- Orders -----------------
+# ------------------------------------------
+# ------------------------------------------
 
     def create_order(self, payload):
         return self._request("POST", "orders", json=payload)
@@ -75,7 +92,11 @@ class WooCommerceClient:
     def delete_order(self, order_id, force=True):
         return self._request("DELETE", f"orders/{order_id}", params={"force": force})
 
-    # --------- Products ---------
+# --------------------------------------------
+# --------------------------------------------
+# ----------------- Products -----------------
+# --------------------------------------------
+# --------------------------------------------
 
     def create_product(self, payload):
         return self._request("POST", "products", json=payload)

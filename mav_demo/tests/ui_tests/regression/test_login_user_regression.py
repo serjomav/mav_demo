@@ -8,13 +8,11 @@ from mav_demo.ui.Pages_and_Locators.Pages.MyAccount import MyAccountIn
 @pytest.mark.regression
 @pytest.mark.ui
 class TestPositiveLoginUser:
-
     """
     Regression test suite for the login feature.
     Positive tests.
     """
-
-    allure.title("Login as a valid customer")
+    @allure.title("Login as a valid customer")
     def test_login_valid_user(self, spawn_customers):
         """
         Tests log in with valid credentials taken from .env
@@ -37,18 +35,15 @@ class TestPositiveLoginUser:
         with allure.step("Make sure My Account page changed to logged in version"):
             assert my_account_in.check_if_logged_in(), "Valid credentials did not log in!"
 
-
 @pytest.mark.usefixtures('driver')
 @pytest.mark.regression
 @pytest.mark.ui
-class TestNegativeLoginUser:
-        
+class TestNegativeLoginUser:  
     """
     Regression test suite for the login feature.
     Negative tests.
     """
-
-    allure.title("Login as an invalid customer")
+    @allure.title("Login as an invalid customer")
     @pytest.mark.parametrize("case", [
         pytest.param("invalid_email", id="invalid_email"),
         pytest.param("invalid_username", id="invalid_username"),
@@ -57,7 +52,7 @@ class TestNegativeLoginUser:
         pytest.param("empty_username", id="empty_username"),
         pytest.param("empty_password", id="empty_password")
     ])
-    def test_login_username_empty(self, spawn_customers, data, case):
+    def test_login_invalid_user(self, spawn_customers, data, case):
         """
         Tests log in with invalid credentials.
         """
@@ -91,7 +86,3 @@ class TestNegativeLoginUser:
 
         with allure.step("Make sure error message appeared"):
             assert my_account.check_error_message_appeared(), "Error message did not appear!"
-
-       
-
-

@@ -1,6 +1,7 @@
 import pytest
 import allure
 
+
 @pytest.mark.smoke
 @pytest.mark.api
 @pytest.mark.orders
@@ -9,7 +10,7 @@ class TestOrdersSmoke:
     """
     Smoke tests for the 'orders' endpoint.
     """
-    allure.title("GET all orders")
+    @allure.title("GET all orders")
     def test_get_orders_returns_200_and_list(self, api_client):
         """
         Asserts that response is 200 OK and that
@@ -20,29 +21,27 @@ class TestOrdersSmoke:
         assert response.status_code == 200, f"The response status code is {response.status_code}."
         assert isinstance(response.json(), list), f"The response body does not contain a list."
 
-    allure.title("GET single order")
+    @allure.title("GET single order")
     def test_get_one_order_returns_200(self, spawn_orders, api_client):
         """
         Asserts that response is 200 OK and that
         the response body has the correct order (by id).
         """
-
         spawn_orders(1)
         orders = api_client.read_order().json()
         assert len(orders) > 0, "No orders exist"
         order_id = orders[0]["id"]
         response = api_client.read_order(order_id)
         assert response.status_code == 200, f"The response status code is {response.status_code}."
-        assert response.json()["id"] == order_id, f"The id of the product is {response.json()['id']}."
+        assert response.json()["id"] == order_id, f"The id of the order is {response.json()['id']}."
 
-    allure.title("POST and DELETE an order")
+    @allure.title("POST and DELETE an order")
     def test_create_and_delete_order(self, spawn_products, api_client, data, cleanup_orders):
         """
         Assert that created order response code is 200 OK,
         that the response body contains correct values
         and that, when deleted, status code is also 200 OK.
         """
-        
         product = spawn_products(1)[0]
         payload = {"payment_method": "bacs",
                    "billing": {

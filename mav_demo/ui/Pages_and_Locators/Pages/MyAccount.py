@@ -3,6 +3,7 @@ from mav_demo.ui.Pages_and_Locators.Locators.MyAccountLocators import MyAccountL
 from mav_demo.ui.SeleniumExtended import SeleniumExtended
 from mav_demo.helpers.config_helpers import get_base_url
 
+
 class MyAccountOut(MyAccountLocatorsOut):
 
     endpoint = "/my-account"
@@ -15,7 +16,6 @@ class MyAccountOut(MyAccountLocatorsOut):
         """
         Goes to the My account page URL.
         """
-
         base_url = get_base_url()
         my_account_url = base_url + self.endpoint
         self.driver.get(my_account_url)
@@ -24,42 +24,36 @@ class MyAccountOut(MyAccountLocatorsOut):
         """
         Inputs text in login username field.
         """
-
         self.sl.wait_and_input_text(self.LOGIN_USERNAME, text)
 
     def input_login_password(self, text):
         """
         Inputs text in login password field.
         """
-
         self.sl.wait_and_input_text(self.LOGIN_PASSWORD, text)
 
     def click_log_in_button(self):
         """
         Clicks Log in button.
         """
-
         self.sl.wait_and_click(self.LOG_IN_BUTTON)
 
     def input_register_email(self, text):
         """
         Inputs text in registration email field.
         """
-
         self.sl.wait_and_input_text(self.REGISTER_EMAIL, text)
 
     def input_register_password(self, text):
         """
         Inputs text in registration password field.
         """
-
         self.sl.wait_and_input_text(self.REGISTER_PASSWORD, text)
 
     def click_register_button(self):
         """
         Clicks Register button.
         """
-
         self.sl.wait_and_click(self.REGISTER_BUTTON)
 
     def check_error_message_appeared(self):
@@ -72,16 +66,13 @@ class MyAccountOut(MyAccountLocatorsOut):
         """
         Returns the text of the error message.
         """
-
         return self.sl.wait_and_get_text(self.ERROR_MESSAGE)
 
     def check_error_message_text(self, text):
         """
         Checks the error message text to contain given text.
         """
-
         self.sl.wait_for_element_to_contain_text(self.ERROR_MESSAGE, text)
-
 
 class MyAccountIn(MyAccountLocatorsIn):
 
@@ -95,7 +86,6 @@ class MyAccountIn(MyAccountLocatorsIn):
         """
         Goes to the My account page URL.
         """
-
         base_url = get_base_url()
         my_account_url = base_url + self.endpoint
         self.driver.get(my_account_url)
@@ -104,12 +94,10 @@ class MyAccountIn(MyAccountLocatorsIn):
         """
         Returns True if Log out button visible. False if not visible.
         """
-
         return self.sl.is_element_visible(self.LOGOUT_BUTTON)
         
     def log_out(self):
         """
         Logs out from account.
         """
-
         self.sl.wait_and_click(self.LOGOUT_BUTTON)
