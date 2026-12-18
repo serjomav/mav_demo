@@ -23,7 +23,7 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 ---
 
 ## Project structure
-
+```
 ├── mav_demo/
 │ ├── api/
 │ │ └── client.py
@@ -56,7 +56,7 @@ Built with **Python**, **pytest**, **selenium** (UI) and **requests** (API). Tes
 ├── .env.example
 ├── .gitignore
 └── README.md
-
+```
 ---
 
 ## How the framework is layered
